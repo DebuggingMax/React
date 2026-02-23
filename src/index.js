@@ -2,7 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 // import "./index.css";
 // import App from "./components/use-popcorn/App.js";
-import StarRating from "./components/use-popcorn/StarRating.js";
+import StarRating from "./common/components/StarRating/StarRating.js";
 
 function MyStarRating() {
   const [rating, setRating] = React.useState(0);

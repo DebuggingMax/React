@@ -17,6 +17,7 @@ const textStyle = {
 
 export default function StarRating({ maxRating = 5 }) {
     const [rating, setRating] = useState(0);
+    const [tempRating, setTempRating] = useState(0);
 
     function handleRating(rating) {
         setRating(rating);
@@ -29,13 +30,15 @@ export default function StarRating({ maxRating = 5 }) {
                     Array.from({ length: maxRating }, (_, i) => (
                         <Star
                             key={i}
+                            full={tempRating ? i < tempRating : i < rating}
                             onRating={() => handleRating(i + 1)}
-                            full={i < rating}
+                            onHover={() => setTempRating(i + 1)}
+                            onLeave={() => setTempRating(0)}
                         />
                     ))
                 }
             </div>
-            <p style={textStyle}>{rating} of {maxRating} stars</p>
+            <p style={textStyle}>{tempRating ? tempRating : rating} of {maxRating} stars</p>
         </div>
     );
 }
@@ -47,9 +50,15 @@ const starStyle = {
     cursor: "pointer",
 };
 
-function Star({ onRating, full }) {
+function Star({ full, onRating, onHover, onLeave }) {
     return (
-        <span role="button" style={starStyle} onClick={onRating}>
+        <span
+            role="button"
+            style={starStyle}
+            onClick={onRating}
+            onMouseEnter={onHover}
+            onMouseLeave={onLeave}
+        >
             {full ?
                 (
                     <svg

@@ -10,7 +10,7 @@ root.render(
     {/*<App />*/}
     <StarRating maxRating={5} />
     <StarRating maxRating={10} color="#ff0000" size={24} />
-    <StarRating maxRating={7} color="#63277a" size={36} messages={["Terrible", "Bad", "Okay", "Good", "Great"]} />
-    <StarRating maxRating={5} color="#07b" size={72} messages={["Terrible", "Bad", "Okay", "Good", "Great"]} />
+    <StarRating maxRating={7} color="#63277a" size={36} messages={["Terrible", "Bad", "Okay", "Good", "Great"]} defaultRating={3} />
+    <StarRating maxRating={5} color="#07b" size={72} messages={["Terrible", "Bad", "Okay", "Good", "Great"]} defaultRating={2} />
   </React.StrictMode>
 );

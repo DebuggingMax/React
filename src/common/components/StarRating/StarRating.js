@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import PropTypes from "prop-types";
 import { Star } from "./Star";
 
 const containerStyle = {
@@ -9,6 +10,16 @@ const containerStyle = {
 
 const starContainerStyle = {
   display: "flex",
+};
+
+StarRating.propTypes = {
+  maxRating: PropTypes.number,
+  color: PropTypes.string,
+  size: PropTypes.number,
+  className: PropTypes.string,
+  messages: PropTypes.arrayOf(PropTypes.string),
+  defaultRating: PropTypes.number,
+  onSetRating: PropTypes.func,
 };
 
 export default function StarRating({
@@ -22,10 +33,6 @@ export default function StarRating({
 }) {
   const [rating, setRating] = useState(defaultRating);
   const [tempRating, setTempRating] = useState(0);
-
-  useEffect(() => {
-    if (onSetRating) onSetRating(defaultRating);
-  }, [defaultRating, onSetRating]);
 
   function handleRating(rating) {
     setRating(rating);
@@ -42,22 +49,26 @@ export default function StarRating({
   return (
     <div style={containerStyle} className={className}>
       <div style={starContainerStyle}>
-        {Array.from({ length: maxRating }, (_, i) => (
-          <Star
-            key={i}
-            full={tempRating ? i < tempRating : i < rating}
-            onRating={() => handleRating(i + 1)}
-            onHover={() => setTempRating(i + 1)}
-            onLeave={() => setTempRating(0)}
-            color={color}
-            size={size}
-          />
-        ))}
+        {
+          Array.from({ length: maxRating }, (_, i) => (
+            <Star
+              key={i}
+              full={tempRating ? i < tempRating : i < rating}
+              onRating={() => handleRating(i + 1)}
+              onHover={() => setTempRating(i + 1)}
+              onLeave={() => setTempRating(0)}
+              color={color}
+              size={size}
+            />
+          ))
+        }
       </div>
       <p style={textStyle}>
-        {messages.length === maxRating
-          ? messages[tempRating - 1] || messages[rating - 1]
-          : `${tempRating || rating} of ${maxRating} stars`}
+        {
+          messages.length === maxRating ?
+            messages[tempRating - 1] || messages[rating - 1] :
+            `${tempRating || rating} of ${maxRating} stars`
+        }
       </p>
     </div>
   );

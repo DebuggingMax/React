@@ -1,3 +1,4 @@
+import React from "react";
 import "./TextExpander.css";
 
 export default function App() {
@@ -34,6 +35,39 @@ export default function App() {
     );
 }
 
-function TextExpander() {
-    return <div>TODO</div>;
+function TextExpander({
+    collapsedNumWords = 10,
+    expandButtonText = "Show more",
+    collapseButtonText = "Show less",
+    buttonColor,
+    expanded = false,
+    className,
+    children,
+}) {
+    const [isExpanded, setIsExpanded] = React.useState(expanded);
+
+    const displayText = isExpanded ?
+        children :
+        `${children.split(" ").slice(0, collapsedNumWords).join(" ")}...`;
+
+    const buttonStyle = {
+        background: 'none',
+        border: 'none',
+        color: buttonColor || '#1f09cd',
+        cursor: 'pointer',
+        padding: 0,
+        font: 'inherit',
+        marginLeft: '8px',
+    }
+    return (
+        <div className={className}>
+            <span>{displayText}</span>
+            <button
+                onClick={() => setIsExpanded((isExpanded) => !isExpanded)}
+                style={buttonStyle}
+            >
+                {isExpanded ? collapseButtonText : expandButtonText}
+            </button>
+        </div>
+    );
 }

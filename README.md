@@ -1,76 +1,46 @@
-# React & Next.js Learning Repository
+# React Learning Repository
 
- This repository is a personal learning workspace for React and Next.js. Use it to store example projects, notes, experiments, and small demos while you learn both frameworks.
-
- ## Goals
-
-- Provide a single place to keep practice projects for React and Next.js.
-- Maintain clear setup instructions and recommended commands.
-- Collect useful learning resources and tips.
+This repository is a personal React learning workspace with small, focused feature demos.
 
 ## Prerequisites
 
-- Node.js (recommended v18+)
-- npm, yarn, or pnpm
-- A code editor (VS Code recommended)
-
-## Repository Structure
-
-The repository is organized as follows:
-
-- `react/` — contains a starter React app (Vite)
-- `next/` — contains a starter Next.js app
-- `notes/` — markdown notes and snippets
-- `assets/` — images, design files, etc.
-- `package.json` — root package configuration
+- Node.js 18+
+- npm
 
 ## Quick Start
 
-Starter projects are already scaffolded in `react/` and `next/`. To get started:
-
-### React app
-
 ```pwsh
-cd react
 npm install
-npm run dev
+npm start
 ```
 
-### Next.js app
+The app runs with Create React App on the default development server.
 
-```pwsh
-cd next
-npm install
-npm run dev
-```
+## Project Structure
 
-Notes:
-- Replace `npm` with `yarn` or `pnpm` if you prefer.
-- Each project manages its own dependencies.
+- `src/common/components/` shared reusable UI components
+- `src/features/components/` feature-based demo modules
+  - `eat-split/`
+  - `behind-the-scenes/`
 
-## Useful Scripts (per-project)
+## Current Entry Point
 
-- `npm run dev` — Start the dev server
-- `npm run build` — Build for production
-- `npm run start` — Start the production server (for Next.js)
+`src/index.js` is currently wired to:
 
-## Learning Resources
+`src/features/components/behind-the-scenes/App.js`
 
-- React docs: https://reactjs.org/
-- Next.js docs: https://nextjs.org/docs
-- Vite: https://vitejs.dev/
-- Official Next.js examples: https://github.com/vercel/next.js/tree/canary/examples
-- Awesome React (curated resources): https://github.com/enaqx/awesome-react
+This demo includes a tabbed interface with:
+- Active tab switching
+- Stateful content (show/hide details)
+- Like counter actions (`+` and `+++`)
+- Reset actions (`Undo` and `Undo in 2s`)
 
-## Contributing to This Learning Repo
+## Useful Scripts
 
-- This repo is primarily for your personal learning. You can still use branches to try things and keep experiments isolated.
-- Keep commits small and descriptive so you can track what you learned.
+- `npm start` start development server
+- `npm test` run tests
+- `npm run build` build for production
 
 ## License
 
-This repository is licensed under the MIT License — see the `LICENSE` file for details.
-
----
-
-If you want, I can add CI configuration or other tools to this setup. Which would you like next?
+This repository is licensed under the MIT License. See `LICENSE` for details.

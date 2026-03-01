@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { Star } from "./Star";
 
@@ -33,6 +33,10 @@ export default function StarRating({
 }) {
   const [rating, setRating] = useState(defaultRating);
   const [tempRating, setTempRating] = useState(0);
+
+  useEffect(() => {
+    if (onSetRating) onSetRating(defaultRating);
+  }, [defaultRating, onSetRating]);
 
   function handleRating(rating) {
     setRating(rating);
